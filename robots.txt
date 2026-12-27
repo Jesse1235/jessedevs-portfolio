@@ -1,4 +1,4 @@
-# Replace the placeholder domain with the final live domain before launch.
+# Live domain: https://jessedevs-portfolio.vercel.app/
 User-agent: *
 Allow: /
-Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://jessedevs-portfolio.vercel.app/sitemap.xml
