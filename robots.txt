@@ -1,0 +1,4 @@
+# Replace the placeholder domain with the final live domain before launch.
+User-agent: *
+Allow: /
+Sitemap: https://your-domain.example/sitemap.xml
