@@ -19,6 +19,7 @@
 
   gsap.utils.toArray(".work-section .reveal, .capabilities-section .reveal, .contact-section .reveal").forEach((element) => {
     if (element.getBoundingClientRect().top <= window.innerHeight * 0.88) {
+      gsap.set(element, { clearProps: "all" });
       return;
     }
 
@@ -39,5 +40,18 @@
     });
   });
 
-  ScrollTrigger.refresh();
+  const refreshScrollTrigger = () => {
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  };
+
+  document.querySelectorAll("img").forEach((image) => {
+    if (image.complete) {
+      return;
+    }
+    image.addEventListener("load", refreshScrollTrigger, { once: true });
+    image.addEventListener("error", refreshScrollTrigger, { once: true });
+  });
+
+  window.addEventListener("load", refreshScrollTrigger, { once: true });
+  refreshScrollTrigger();
 })();
